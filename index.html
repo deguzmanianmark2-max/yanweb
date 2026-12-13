@@ -1,0 +1,308 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dee Hwa Liong Academy (DEECO), Inc. | Safe Reporting Portal</title>
+<style>
+:root{--navy:#142b4a;--blue:#214b78;--gold:#e2b64d;--pale:#f3f6fa;--ink:#263548;--muted:#687789;--border:#dce4ed;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:var(--pale);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.6}
+.site-header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:24px max(20px,calc((100% - 1050px)/2));border-bottom:5px solid var(--gold)}
+.school-brand{display:flex;align-items:center;gap:15px}
+.school-mark{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border:2px solid var(--gold);border-radius:50%;color:var(--gold);font-weight:800;font-size:19px;letter-spacing:1px}
+.school-name{margin:0;color:white;font-size:23px;line-height:1.2}
+.school-tagline{margin:5px 0 0;color:#dce7f3;font-size:13px}
+nav{background:white;border-bottom:1px solid var(--border);box-shadow:0 3px 12px #142b4a0d}
+nav .nav-inner{max-width:1050px;margin:auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px}
+nav a{display:inline-block;padding:15px 13px;color:var(--navy);text-decoration:none;font-weight:650;cursor:pointer;border-bottom:3px solid transparent}
+nav a:hover{color:var(--blue);border-bottom-color:var(--gold)}
+main{max-width:1050px;margin:36px auto;padding:0 20px;min-height:55vh}
+.page{display:none}
+h1{color:var(--navy);font-size:clamp(27px,4vw,36px);line-height:1.2;margin:0 0 12px}
+h2{color:var(--navy)}
+p{color:var(--muted)}
+.hero{padding:clamp(26px,5vw,54px);border-radius:18px;color:white;background:linear-gradient(120deg,#142b4af7,#214b78e8);box-shadow:0 12px 30px #142b4a21;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:28px solid #e2b64d2e;border-radius:50%;right:-65px;top:-75px}
+.hero h1{color:white;max-width:650px}
+.hero p{color:#e2eaf3;max-width:610px}
+.eyebrow{display:inline-block;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:12px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.big{display:inline-flex;justify-content:center;align-items:center;min-width:190px;padding:14px 20px;border:1px solid var(--gold);border-radius:9px;background:var(--gold);color:var(--navy);font-weight:750;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.big+.big{background:transparent;color:white;border-color:#ffffff8c}
+.big:hover{transform:translateY(-2px);box-shadow:0 7px 18px #0002}
+.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+.info-card,.box{background:white;border:1px solid var(--border);border-radius:13px;padding:22px;box-shadow:0 5px 18px #142b4a0b}
+.info-card h3{margin:0 0 5px;color:var(--navy)}
+.info-card p{margin:0;font-size:14px}
+.box{max-width:760px;margin-top:20px}
+input,select,textarea{width:100%;padding:12px 13px;margin:4px 0 10px;border:1px solid #cbd6e2;border-radius:8px;background:white;color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid #214b7824;border-color:var(--blue)}
+input[type=checkbox]{width:auto}
+button{padding:12px 20px;background:var(--navy);color:white;border:0;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;transition:background .15s,transform .15s}
+button:hover{background:var(--blue);transform:translateY(-1px)}
+.code{font:bold 25px Consolas,monospace;color:var(--navy);background:#fff7df;border:1px dashed var(--gold);border-radius:8px;padding:12px 16px;display:inline-block;letter-spacing:1px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden}
+td,th{border-bottom:1px solid var(--border);padding:12px;text-align:left}
+th{color:var(--navy);background:#edf2f8}
+tr:last-child td{border-bottom:0}
+a{color:var(--blue);cursor:pointer}
+.red{color:var(--red);font-weight:650}
+.staff-link{max-width:1050px;margin:0 auto 25px;padding:0 20px;text-align:right}
+.staff-link a{color:var(--muted);font-size:12px}
+.site-footer{background:var(--navy);color:#dce7f3;text-align:center;padding:22px 15px;font-size:13px}
+.site-footer p{color:#dce7f3;margin:3px}
+@media(max-width:650px){.school-logo{width:52px;height:52px;flex-basis:52px}.school-name{font-size:18px}.school-mark{width:48px;height:48px;flex-basis:48px}nav .nav-inner{gap:0}nav a{padding:12px 9px;font-size:14px}main{margin:22px auto}.info-strip{grid-template-columns:1fr}.big{width:100%}.box{padding:17px}}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url('logo.webp');
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:min(72vw,680px);
+  opacity:.075;
+}
+body>*{position:relative;z-index:1}
+.school-logo{
+  width:66px;height:66px;flex:0 0 66px;object-fit:contain;
+  border-radius:50%;background:#fff;padding:3px;
+  border:0;
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="school-brand">
+    <img class="school-logo" src="logo.webp" alt="Dee Hwa Liong Academy official school seal">
+    <div><h2 class="school-name">Dee Hwa Liong Academy (DEECO), Inc.</h2><p class="school-tagline">Student Support • Safe Reporting Portal</p></div>
+  </div>
+</header>
+<nav><div class="nav-inner">
+  <a onclick="show('home')">Home</a>
+  <a onclick="show('report')">Submit a Report</a>
+  <a onclick="show('track')">Track a Report</a>
+</div></nav>
+<main>
+
+<!-- ung home sa taas -->
+<div id="home" class="page">
+  <section class="hero">
+    <span class="eyebrow">A safer school starts when we speak up</span>
+    <h1>Report bullying safely. Your voice matters.</h1>
+    <p>Dee Hwa Liong Academy encourages students to speak up about bullying. Use this portal to submit a report or check the progress of a report you have already made.</p>
+    <div class="hero-actions">
+      <div class="big" onclick="show('report')">Start a Report</div>
+      <div class="big" onclick="show('track')">Check a Report</div>
+    </div>
+  </section>
+  <section class="info-strip">
+    <div class="info-card"><h3>Speak up</h3><p>Share information about an incident so it can be reviewed.</p></div>
+    <div class="info-card"><h3>Be heard</h3><p>Reports can help the school understand students' concerns.</p></div>
+    <div class="info-card"><h3>Stay informed</h3><p>Use your tracking code to check the report status.</p></div>
+  </section>
+</div>
+
+<!-- dito ung reporting part -->
+<div id="report" class="page">
+  <h1>Report an incident</h1>
+  <div class="box">
+    <p class="red" id="reportError"></p>
+    Type
+    <select id="type">
+      <option>Verbal bullying</option>
+      <option>Physical bullying</option>
+      <option>Cyberbullying</option>
+      <option>Other</option>
+    </select>
+    Date it happened <input type="date" id="date">
+    Where? <input id="place">
+    What happened? <textarea id="details" rows="5"></textarea>
+    Your name and section <input id="name" placeholder="Juan Dela Cruz, 11-ICT A">
+    How will you be contacted? (optional) <input id="contact" placeholder="Email or phone number">
+    <button onclick="sendReport()">Send Report</button>
+  </div>
+</div>
+
+<!-- eto un pang sinend na ung report -->
+<div id="sent" class="page">
+  <h1>Thank you for speaking up</h1>
+  <p>Save this code. You need it to check your report:</p>
+  <p class="code" id="newCode"></p>
+</div>
+
+<!-- eto ung check report -->
+<div id="track" class="page">
+  <h1>Check a report</h1>
+  <div class="box">
+    Tracking code <input id="codeInput" placeholder="BR-123456">
+    <button onclick="checkReport()">Check Report</button>
+  </div>
+  <p id="trackResult"></p>
+</div>
+
+<!-- admin login  -->
+<div id="adminLogin" class="page">
+  <h1>Admin panel</h1>
+  <p>Authorized staff only.</p>
+  <div class="box">
+    <p class="red" id="loginError"></p>
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Log in</button>
+  </div>
+</div>
+
+<!-- eto mga list ng reports -->
+<div id="adminList" class="page">
+  <h1>Reports</h1>
+  <p><a onclick="show('home')">Log out</a></p>
+  <table id="reportTable"></table>
+</div>
+
+<!-- isang report -->
+<div id="adminDetail" class="page">
+  <h1 id="detailCode"></h1>
+  <p><a onclick="showList()">Back</a></p>
+  <div class="box" id="detailText"></div>
+  <div class="box">
+    Status
+    <select id="status">
+      <option>New</option>
+      <option>Under Review</option>
+      <option>Resolved</option>
+    </select>
+    Message for the student <textarea id="note" rows="3"></textarea>
+    <button onclick="saveStatus()">Save</button>
+  </div>
+</div>
+
+</main>
+<div class="staff-link"><small><a onclick="adminPage()">Staff login</a></small></div>
+<footer class="site-footer">
+  <p><strong>Dee Hwa Liong Academy (DEECO), Inc.</strong></p>
+  <p>Student Support and Bullying Reporting Portal</p>
+</footer>
+
+<script>
+var PASSWORD = "ian123";   
+var loggedIn = false;
+var openCode = "";           
+
+// save un mga report (localStorage)
+function getReports() { return JSON.parse(localStorage.getItem("reports") || "[]"); }
+function saveReports(list) { localStorage.setItem("reports", JSON.stringify(list)); }
+
+// isang page lng 
+function show(id) {
+  var pages = document.getElementsByClassName("page");
+  for (var i = 0; i < pages.length; i++) pages[i].style.display = "none";
+  document.getElementById(id).style.display = "block";
+  if (id == "home") loggedIn = false;
+}
+
+function get(id) { return document.getElementById(id); }
+
+// eto yung code a binigay sa nag report
+function makeCode() {
+  var code, list = getReports(), used = true;
+  while (used) {
+    code = "BR-" + Math.floor(100000 + Math.random() * 900000);
+    used = false;
+    for (var i = 0; i < list.length; i++) if (list[i].code == code) used = true;
+  }
+  return code;
+}
+
+function sendReport() {
+  if (get("name").value.trim() == "" || get("date").value == "" || get("place").value == "" || get("details").value.length < 10) {
+    get("reportError").textContent = "Please fill in everything, including your name and section (details: at least 10 letters).";
+    return;
+  }
+  var list = getReports();
+  var code = makeCode();
+  list.push({
+    code: code,
+    type: get("type").value,
+    date: get("date").value,
+    place: get("place").value,
+    details: get("details").value,
+    name: get("name").value.trim(),
+    status: "New",
+    note: ""
+  });
+  saveReports(list);
+  get("newCode").textContent = code;
+  show("sent");
+}
+
+function checkReport() {
+  var code = get("codeInput").value.trim().toUpperCase();
+  var list = getReports();
+  get("trackResult").textContent = "No report found with that code.";
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].code == code) {
+      get("trackResult").textContent = "Status: " + list[i].status + ". Message from staff: " + (list[i].note || "none yet");
+    }
+  }
+}
+
+function adminPage() { if (loggedIn) showList(); else show("adminLogin"); }
+
+function login() {
+  if (get("password").value == PASSWORD) { loggedIn = true; showList(); }
+  else get("loginError").textContent = "Wrong password.";
+}
+
+function showList() {
+  var table = get("reportTable");
+  table.innerHTML = "<tr><th>Code</th><th>Type</th><th>Status</th></tr>";
+  var list = getReports();
+  for (var i = 0; i < list.length; i++) {
+    var row = table.insertRow();
+    var link = document.createElement("a");
+    link.textContent = list[i].code;
+    link.setAttribute("data-code", list[i].code);
+    link.onclick = function () { openReport(this.getAttribute("data-code")); };
+    row.insertCell().appendChild(link);
+    row.insertCell().textContent = list[i].type;
+    row.insertCell().textContent = list[i].status;
+  }
+  show("adminList");
+}
+
+function openReport(code) {
+  var list = getReports();
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].code == code) {
+      openCode = code;
+      get("detailCode").textContent = code;
+      get("detailText").textContent = list[i].type + " | " + list[i].date + " | " + list[i].place +
+                                      " | " + list[i].name + " | " + list[i].details;
+      get("status").value = list[i].status;
+      get("note").value = list[i].note;
+    }
+  }
+  show("adminDetail");
+}
+
+function saveStatus() {
+  var list = getReports();
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].code == openCode) {
+      list[i].status = get("status").value;
+      list[i].note = get("note").value;
+    }
+  }
+  saveReports(list);
+  showList();
+}
+
+show("home");
+</script>
+</body>
+</html>
